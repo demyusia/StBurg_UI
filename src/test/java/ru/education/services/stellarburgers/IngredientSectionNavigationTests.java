@@ -33,12 +33,13 @@ public class IngredientSectionNavigationTests extends BaseTest{
         WebDriver driver = getDriver();
         MainPage mainPage = startUp(driver);
 
-        try {
-            mainPage.selectIngredientSection(sectionName);
-        } catch (Exception e) {
-            mainPage.selectIngredientSection(SAUCE_SECTION);
-            mainPage.selectIngredientSection(sectionName);
-        }
+        // «Булки» выбраны по умолчанию, и пока они активны, вкладка перекрыта другим слоем.
+        // Начинаем с другой вкладки: так клик возможен и проверка имеет смысл.
+        String startSection = SAUCE_SECTION.equals(sectionName) ? MAIN_SECTION : SAUCE_SECTION;
+
+        mainPage.selectIngredientSection(startSection);
+        mainPage.selectIngredientSection(sectionName);
+
         assertTrue(mainPage.isSectionSelected(selectedSection));
     }
 }

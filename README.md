@@ -1,4 +1,5 @@
 # Автоматизация UI-тестирования для Stellar Burgers
+[![CI](https://github.com/demyusia/StBurg_UI/actions/workflows/ci.yml/badge.svg)](https://github.com/demyusia/StBurg_UI/actions/workflows/ci.yml)
 
 Репозиторий содержит фреймворк для автоматизированного тестирования пользовательского интерфейса (UI) космической бургерной **Stellar Burgers**. Тесты покрывают критические пути пользователя, включая процессы регистрации, авторизации и навигации по основному каталогу.
 
@@ -10,7 +11,8 @@
 * **Архитектурный паттерн:** Page Object Model (POM)
 * **Сборщик проектов:** Maven
 * **Отчетность:** Allure Report
-* **Тестируемые браузеры:** Google Chrome, Яндекс Браузер
+* **Тестируемые браузеры:** Google Chrome, Firefox, Яндекс Браузер (локально)
+* **CI:** GitHub Actions
 
 ---
 
@@ -57,3 +59,7 @@ mvn clean test
 ```
 mvn allure:serve
 ```
+
+### 3. Отчёт последнего прогона в CI
+Тесты запускаются автоматически при каждом push в ветку main в Chrome и Firefox.
+Отчёт Allure: https://demyusia.github.io/StBurg_UI/

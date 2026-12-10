@@ -5,6 +5,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.WebElement;
 
 import java.time.Duration;
 
@@ -68,7 +70,16 @@ public class MainPage {
 
     @Step("Select ingredients section")
     public void selectIngredientSection(String sectionName) {
-        driver.findElement(By.xpath(sectionName)).click();
+        WebElement section = driver.findElement(By.xpath(sectionName));
+        new WebDriverWait(driver, Duration.ofSeconds(15))
+                .until(d -> {
+                    try {
+                        section.click();
+                        return true;
+                    } catch (ElementClickInterceptedException e) {
+                        return false;
+                    }
+                });
     }
 
     @Step("Check is section selected")

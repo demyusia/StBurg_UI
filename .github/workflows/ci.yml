@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 11
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '11'
+          cache: maven
+
+      - name: Run UI tests in Chrome
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" mvn -B clean test -Dbrowser=chrome
+
+      - name: Build Chrome report
+        if: always()
+        run: |
+          mvn -B allure:report -Dallure.report.timeout=180
+          mkdir -p reports/chrome
+          cp -r target/site/allure-maven-plugin/. reports/chrome/
+
+      - name: Run UI tests in Firefox
+        if: always()
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" mvn -B clean test -Dbrowser=firefox
+
+      - name: Build Firefox report
+        if: always()
+        run: |
+          mvn -B allure:report -Dallure.report.timeout=180
+          mkdir -p reports/firefox
+          cp -r target/site/allure-maven-plugin/. reports/firefox/
+
+      - name: Make index page
+        if: always()
+        run: |
+          mkdir -p reports
+          printf '<!doctype html><html><body><h1>Allure reports</h1><ul><li><a href="chrome/">Chrome</a></li><li><a href="firefox/">Firefox</a></li></ul></body></html>' > reports/index.html
+
+      - name: Setup Pages
+        if: always()
+        uses: actions/configure-pages@v6
+
+      - name: Upload reports for Pages
+        if: always()
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: reports
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        if: always()
+        uses: actions/deploy-pages@v5

@@ -7,6 +7,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeDriverService;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.firefox.FirefoxDriver;
 
 import java.io.File;
 import java.time.Duration;
@@ -19,8 +20,11 @@ public class FactoryDriver extends ExternalResource {
     }
 
     public void initDriver() {
-        if ("yandex".equalsIgnoreCase(System.getProperty("browser"))||"yandexbrowser".equalsIgnoreCase(System.getProperty("browser"))) {
+        String browser = System.getProperty("browser");
+        if ("yandex".equalsIgnoreCase(browser) || "yandexbrowser".equalsIgnoreCase(browser)) {
             startYandex();
+        } else if ("firefox".equalsIgnoreCase(browser)) {
+            startFirefox();
         } else {
             startChrome();
         }
@@ -36,14 +40,21 @@ public class FactoryDriver extends ExternalResource {
 
         driver = new ChromeDriver(service, options);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
-        driver.manage().window().maximize();
+        driver.manage().window().setSize(new Dimension(1920, 1080));
     }
 
     private void startChrome() {
         WebDriverManager.chromedriver().setup();
         driver = new ChromeDriver();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
-        driver.manage().window().maximize();
+        driver.manage().window().setSize(new Dimension(1920, 1080));
+    }
+
+    private void startFirefox() {
+        WebDriverManager.firefoxdriver().setup();
+        driver = new FirefoxDriver();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
+        driver.manage().window().setSize(new Dimension(1920, 1080));
     }
 
     @Override
