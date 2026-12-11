@@ -1,5 +1,5 @@
 # Автоматизация UI-тестирования для Stellar Burgers
-[![CI](https://github.com/demyusia/StBurg_UI/actions/workflows/ci.yml/badge.svg)](https://github.com/demyusia/StBurg_UI/actions/workflows/ci.yml)
+[![CI](https://github.com/demyusia/StBurg_UI/actions/workflows/ci.yml/badge.svg)](https://github.com/demyusia/StBurg_UI/actions/workflows/ci.yml) [![Allure Chrome](https://img.shields.io/badge/Allure%20Chrome-View-brightgreen)](https://demyusia.github.io/StBurg_UI/chrome/) [![Allure Firefox](https://img.shields.io/badge/Allure%20Firefox-View-brightgreen)](https://demyusia.github.io/StBurg_UI/firefox/)
 
 Репозиторий содержит фреймворк для автоматизированного тестирования пользовательского интерфейса (UI) космической бургерной **Stellar Burgers**. Тесты покрывают критические пути пользователя, включая процессы регистрации, авторизации и навигации по основному каталогу.
 
